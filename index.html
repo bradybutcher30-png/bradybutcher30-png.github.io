@@ -1,11 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Brady Butcher Website</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alpine Line | Skiing Overview</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    
+  <header class="site-header">
+    <nav class="navbar">
+      <a href="index.html" class="logo">Alpine Line</a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="resorts.html">Ski Resorts</a></li>
+        <li><a href="game.html">Ski Game</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Welcome to Alpine Line</h1>
+      <p>
+        Skiing is a winter sport where you glide down snow-covered slopes on skis. Different mountain regions offer very different snow, terrain, and mountain vibes.
+      </p>
+      <div class="hero-actions">
+        <a href="resorts.html" class="btn">View Ski Resorts</a>
+        <a href="game.html" class="btn btn-secondary">Play Ski Game</a>
+      </div>
+    </section>
+
+    <section class="regions-section">
+      <h2>Popular Ski Regions</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Rocky Mountains</h3>
+          <p>Famous for dry, fluffy powder snow, high mountain peaks, and wide bowls.</p>
+        </article>
+        <article class="card">
+          <h3>Sierra Nevada</h3>
+          <p>Known for big winter snowstorms, bright sunny days, and steep granite slopes.</p>
+        </article>
+        <article class="card">
+          <h3>Northeast / East Coast</h3>
+          <p>Features winding trails through trees, icy/firm conditions, and classic ski towns.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <figure class="photo-box">
+  <img src="skiimage.jpg" alt="Skier doing down steep slope" />
+  <figcaption class="photo-credit">
+    Photo by Nicolai Berntsen via Unsplash (Unsplash License).
+  </figcaption>
+</figure>
+
+  <footer class="site-footer">
+    <p>Semester Final Website &bull; Image credits: Add creator, source, and license for any borrowed images used.</p>
+  </footer>
 </body>
 </html>
