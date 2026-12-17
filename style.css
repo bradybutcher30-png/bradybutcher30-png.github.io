@@ -33,7 +33,6 @@
   color: #1e3a5f;
 }
 
-/* Basic page reset & readable typography */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -47,7 +46,6 @@ body {
   background-color: #f8fafc;
 }
 
-/* Header & Navigation (Flexbox) */
 .site-header {
   background-color: #16324f;
   color: #ffffff;
@@ -92,14 +90,12 @@ body {
   color: #ffffff;
 }
 
-/* Main page container */
 .container {
   max-width: 1000px;
   margin: 0 auto;
   padding: 32px 20px;
 }
 
-/* Hero section on homepage */
 .hero {
   background-color: #ffffff;
   padding: 36px 28px;
@@ -128,7 +124,6 @@ body {
   flex-wrap: wrap;
 }
 
-/* Buttons */
 .btn {
   display: inline-block;
   background-color: #1d6fa5;
@@ -154,7 +149,6 @@ body {
   background-color: #334e68;
 }
 
-/* Cards layout using Flexbox */
 .regions-section h2,
 .resorts-section h1 {
   color: #16324f;
@@ -198,7 +192,6 @@ body {
   margin-bottom: 6px;
 }
 
-/* Ski Game page styles */
 .game-section {
   text-align: center;
   background-color: #ffffff;
@@ -243,7 +236,6 @@ body {
   color: #16324f;
 }
 
-/* Footer */
 .site-footer {
   text-align: center;
   padding: 24px 16px;
@@ -257,7 +249,7 @@ body {
 }
 
 .photo-box img {
-  width: 100%;
+  width: 50%;
   max-width: 700px;
   height: auto;
   display: block;

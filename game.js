@@ -1,4 +1,3 @@
-// 1. Grab the HTML elements we need
 const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
 const scoreDisplay = document.getElementById("score");
@@ -8,7 +7,6 @@ const leftBtn = document.getElementById("leftBtn");
 const rightBtn = document.getElementById("rightBtn");
 const statusMessage = document.getElementById("statusMessage");
 
-// 2. Player object (groups related values together)
 let player = {
   x: 185,
   y: 90,
@@ -17,15 +15,14 @@ let player = {
   speed: 25
 };
 
-// 3. Game state variables
-let obstacles = []; // Array that holds trees and flags
+let obstacles = [];
 let score = 0;
 let lives = 3;
 let gameRunning = false;
 let frameCount = 0;
 let animationId;
 
-// 4. Move player left or right (keeps them inside the canvas)
+
 function movePlayer(direction) {
   if (!gameRunning) return;
 
@@ -36,7 +33,6 @@ function movePlayer(direction) {
   }
 }
 
-// Listen for keyboard arrow keys
 document.addEventListener("keydown", function (event) {
   if (event.key === "ArrowLeft") {
     movePlayer("left");
@@ -45,7 +41,6 @@ document.addEventListener("keydown", function (event) {
   }
 });
 
-// Listen for on-screen buttons
 leftBtn.addEventListener("click", function () {
   movePlayer("left");
 });
@@ -53,15 +48,15 @@ rightBtn.addEventListener("click", function () {
   movePlayer("right");
 });
 
-// 5. Add a new tree or gold flag to the obstacles array
+
 function addObstacle() {
-  // 25% chance to spawn a bonus flag, 75% chance to spawn a tree
+
   let type = Math.random() < 0.25 ? "flag" : "tree";
   let randomX = Math.floor(Math.random() * (canvas.width - 40)) + 10;
 
   let newObstacle = {
     x: randomX,
-    y: canvas.height, // Start at the bottom
+    y: canvas.height, 
     size: 30,
     speed: 3,
     type: type
@@ -70,21 +65,20 @@ function addObstacle() {
   obstacles.push(newObstacle);
 }
 
-// 6. Draw the skier on the canvas
+
 function drawPlayer() {
-  ctx.fillStyle = "#d9381e"; // Red jacket
+  ctx.fillStyle = "#d9381e";
   ctx.fillRect(player.x, player.y, player.width, player.height);
 
-  // Skis
+
   ctx.fillStyle = "#222222";
   ctx.fillRect(player.x + 4, player.y + player.height, 6, 12);
   ctx.fillRect(player.x + player.width - 10, player.y + player.height, 6, 12);
 }
 
-// 7. Function with a parameter to draw a single obstacle
 function drawObstacle(obs) {
   if (obs.type === "tree") {
-    // Draw a green pine tree triangle
+    
     ctx.fillStyle = "#1b6b3a";
     ctx.beginPath();
     ctx.moveTo(obs.x + obs.size / 2, obs.y);
@@ -93,7 +87,6 @@ function drawObstacle(obs) {
     ctx.closePath();
     ctx.fill();
   } else {
-    // Draw a gold bonus flag circle
     ctx.fillStyle = "#f4b400";
     ctx.beginPath();
     ctx.arc(obs.x + obs.size / 2, obs.y + obs.size / 2, obs.size / 2, 0, Math.PI * 2);
@@ -101,7 +94,7 @@ function drawObstacle(obs) {
   }
 }
 
-// 8. Check if the player touches an obstacle
+
 function isTouching(a, b) {
   return (
     a.x < b.x + b.size &&
@@ -111,28 +104,23 @@ function isTouching(a, b) {
   );
 }
 
-// 9. Main game loop (runs over and over while playing)
 function updateGame() {
   if (!gameRunning) return;
 
-  // Clear the screen with snowy white background
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  // Spawn a new obstacle every 45 frames
   frameCount = frameCount + 1;
   if (frameCount % 45 === 0) {
     addObstacle();
   }
 
-  // Loop through all obstacles in the array
+
   for (let i = obstacles.length - 1; i >= 0; i--) {
     let obs = obstacles[i];
 
-    // Move obstacle upward toward the skier
     obs.y = obs.y - obs.speed;
     drawObstacle(obs);
 
-    // Check for collision
     if (isTouching(player, obs)) {
       if (obs.type === "flag") {
         score = score + 25;
@@ -141,12 +129,12 @@ function updateGame() {
         lives = lives - 1;
         statusMessage.textContent = "Ouch! You hit a tree!";
       }
-      // Remove the obstacle after hitting it
+
       obstacles.splice(i, 1);
       scoreDisplay.textContent = score;
       livesDisplay.textContent = lives;
     } else if (obs.y + obs.size < 0) {
-      // Remove obstacle that went off the top and reward points for dodging trees
+    
       if (obs.type === "tree") {
         score = score + 10;
         scoreDisplay.textContent = score;
@@ -155,10 +143,9 @@ function updateGame() {
     }
   }
 
-  // Draw the skier
+ 
   drawPlayer();
 
-  // Check if player ran out of lives
   if (lives <= 0) {
     gameRunning = false;
     statusMessage.textContent = "Game Over! Final Score: " + score + ". Press Start Game to play again.";
